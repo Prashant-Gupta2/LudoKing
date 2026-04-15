@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ludo King Style Game</title>
+  <style>
+          body {
+  text-align: center;
+  font-family: Arial;
+  background: #1e1e2f;
+  color: white;
+}
+
+.board {
+  width: 80vmin;
+  height: 80vmin;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  background: white;
+  border: 8px solid #ffb36b;
+}
+
+.cell {
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+/* Tokens */
+.token {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  position: absolute;
+  top: 20%;
+  left: 20%;
+}
+
+.red { background: red; }
+.green { background: green; }
+.yellow { background: gold; }
+.blue { background: dodgerblue; }
+  </style>
+</head>
+<body>
+
+<h1>🎲 Ludo King (4 Players)</h1>
+
+<div class="board" id="board"></div>
+
+<button onclick="rollDice()">Roll Dice 🎲</button>
+<h2 id="status">Red Turn</h2>
+<h2 id="dice">Dice: -</h2>
+
+<script>
+  const board = document.getElementById("board");
+
+// Create board (15x15)
+const size = 15;
+const cells = [];
+
+for (let i = 0; i < size * size; i++) {
+  const cell = document.createElement("div");
+  cell.classList.add("cell");
+  board.appendChild(cell);
+  cells.push(cell);
+}
+
+// 🎮 PLAYERS
+const players = ["red", "green", "yellow", "blue"];
+let currentPlayer = 0;
+
+// 🧩 TOKENS (each player has 1 token for simplicity)
+const positions = {
+  red: 0,
+  green: 0,
+  yellow: 0,
+  blue: 0
+};
+
+// Create tokens
+const tokens = {};
+
+players.forEach(color => {
+  const token = document.createElement("div");
+  token.classList.add("token", color);
+  tokens[color] = token;
+  cells[0].appendChild(token);
+});
+
+// 🎲 ROLL DICE
+function rollDice() {
+  const dice = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("dice").innerText = "Dice: " + dice;
+
+  movePlayer(dice);
+}
+
+// 🚶 MOVE LOGIC
+function movePlayer(dice) {
+  const player = players[currentPlayer];
+
+  positions[player] += dice;
+
+  if (positions[player] >= cells.length) {
+    positions[player] = cells.length - 1;
+    alert(player.toUpperCase() + " wins 🎉");
+    return;
+  }
+
+  cells[positions[player]].appendChild(tokens[player]);
+
+  nextTurn();
+}
+
+// 🔁 SWITCH TURN
+function nextTurn() {
+  currentPlayer = (currentPlayer + 1) % players.length;
+  document.getElementById("status").innerText =
+    players[currentPlayer].toUpperCase() + " Turn";
+}        
+</script>
+</body>
+</html>
